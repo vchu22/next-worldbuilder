@@ -1,10 +1,14 @@
-import {SocialProvider} from "better-auth/social-providers";
+import type { SocialProvider } from "better-auth/social-providers";
 
-export const enabledOAuthProviders : SocialProvider[] = ["google", "discord", "twitch", "github"];
+export const enabledOAuthProviders: SocialProvider[] = ["google", "discord", "twitch", "github"];
 
-type ProviderParams = {
-    [key: SocialProvider]: { clientId: string; clientSecret: string; [key: string]: string | number | boolean; };
+type ProviderConfig = {
+    clientId: string;
+    clientSecret: string;
+    [key: string]: string | number | boolean;
 };
+
+type ProviderParams = Record<string, ProviderConfig>;
 
 const allProviderKeys: ProviderParams = {
     apple: {
